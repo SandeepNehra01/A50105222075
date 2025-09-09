@@ -1,0 +1,21 @@
+import jwt from "jsonwebtoken";
+
+export const signAccessToken = (payload) => {
+  return jwt.sign(payload, process.env.JWT_ACCESS_SECRET || "access_secret", {
+    expiresIn: "15m",
+  });
+};
+
+export const signRefreshToken = (payload) => {
+  return jwt.sign(payload, process.env.JWT_REFRESH_SECRET || "refresh_secret", {
+    expiresIn: "7d",
+  });
+};
+
+export const verifyAccessToken = (token) => {
+  return jwt.verify(token, process.env.JWT_ACCESS_SECRET || "access_secret");
+};
+
+export const verifyRefreshToken = (token) => {
+  return jwt.verify(token, process.env.JWT_REFRESH_SECRET || "refresh_secret");
+};
